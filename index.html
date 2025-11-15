@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rjkq.xyz Tribute</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: rgba(255, 255, 255, 0.75);
+      font-family: 'Courier New', monospace;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      animation: bgFlicker 3s infinite alternate;
+    }
+
+    #background-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: url('https://i.pinimg.com/originals/50/75/71/5075710b2596ae9889349129c8c4144d.gif') center center / cover no-repeat;
+      filter: brightness(0.25) contrast(1.1);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .fog-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle, rgba(0,0,0,0.5) 0%, transparent 80%);
+      z-index: 2;
+      pointer-events: none;
+      animation: fogFlow 12s ease-in-out infinite;
+    }
+
+    @keyframes fogFlow {
+      0% { transform: translateX(0); opacity: 0.3; }
+      50% { transform: translateX(15px); opacity: 0.5; }
+      100% { transform: translateX(0); opacity: 0.3; }
+    }
+
+    @keyframes bgFlicker {
+      0%   { background-color: #000000; }
+      25%  { background-color: #111111; }
+      50%  { background-color: #0a0a0a; }
+      75%  { background-color: #111111; }
+      100% { background-color: #000000; }
+    }
+
+    #intro {
+      font-size: 1.5rem;
+      z-index: 10;
+    }
+
+    #content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .text p {
+      margin: 8px 0;
+      font-size: 1rem;
+      text-shadow: 0 0 3px #fff;
+      animation: flicker 3s infinite alternate, distort 4s infinite;
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .mourn-link {
+      margin-top: 50px;
+      font-size: 0.75rem;
+      color: #888;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .mourn-link:hover {
+      color: white;
+      text-shadow: 0 0 5px white;
+    }
+
+    .quote {
+      margin-top: 30px;
+      font-style: italic;
+      font-size: 0.85rem;
+      opacity: 0.6;
+      animation: flicker 4s infinite alternate;
+    }
+
+    .glitch-text {
+      position: absolute;
+      top: 5%;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.1);
+      animation: glitchCycle 5s infinite linear alternate;
+      z-index: 10;
+    }
+
+    .corner-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 15px;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 2px;
+      z-index: 10;
+    }
+
+    @keyframes flicker {
+      0%   { opacity: 1; }
+      5%   { opacity: 0.4; }
+      10%  { opacity: 0.9; }
+      15%  { opacity: 0.2; }
+      20%  { opacity: 1; }
+      25%  { opacity: 0.3; }
+      30%  { opacity: 1; }
+      100% { opacity: 0.9; }
+    }
+
+    @keyframes distort {
+      0%, 100% { transform: none; }
+      20% { transform: skewX(1deg); }
+      40% { transform: translateY(-1px); }
+      60% { transform: translateX(1px); }
+      80% { transform: skewY(-1deg); }
+    }
+
+    @keyframes glitchCycle {
+      0%   { content: "INITIALIZING..."; }
+      25%  { content: "REMEMBERING"; }
+      50%  { content: "PROCESSING LOSS"; }
+      75%  { content: "ERROR 404: ERA NOT FOUND"; }
+      100% { content: "END: EXECUTED"; }
+    }
+
+    ::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.01),
+        rgba(255,255,255,0.01) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    ::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: url('https://www.transparenttextures.com/patterns/asfalt-light.png');
+      opacity: 0.02;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- New Background Elements -->
+  <div id="background-container"></div>
+  <div class="fog-overlay"></div>
+
+  <!-- Existing Structure -->
+  <canvas id="snow-canvas"></canvas>
+  <div class="glitch-text" id="glitch">REMEMBERING</div>
+  <div id="intro">click here</div>
+
+  <div id="content">
+    <div class="text">
+      <p>END OF A ERA</p>
+      <p>1337</p>
+      <p>2021 - 2023</p>
+      <p>SURVIVING MEMBERS:</p>
+      <p>Aishi/Luci, Weep/Ridden, Hide</p>
+      <div class="counter">
+        Views: <span id="view-count">Loading...</span>
+      </div>
+      <a class="mourn-link" href="#" id="mourn-link">Alex - dm rjkq for breach</a>
+      <div class="quote">“Unsuspecting, fear the tag.”</div>
+    </div>
+  </div>
+
+  <div class="corner-tag">rjkq.net//OBLIVION</div>
+
+  <audio id="bgAudio" src="looped_video.mp3"></audio>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const content = document.getElementById('content');
+    const audio = document.getElementById('bgAudio');
+    const mournLink = document.getElementById('mourn-link');
+
+    const binId = "683ebe458561e97a501f10f8";
+    const apiKey = "$2a$10$QUXiI/PwigSkmfMs2gTUbOJUWeacwKVrOknjaWEpM.ywlMeH8P42W";
+    const base = 2607;
+
+    async function updateViewCount() {
+      const headers = {
+        "Content-Type": "application/json",
+        "X-Master-Key": apiKey
+      };
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers });
+        const json = await res.json();
+        let current = json.record.count;
+
+        current++;
+        await fetch(`https://api.jsonbin.io/v3/b/${binId}`, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({ count: current })
+        });
+
+        document.getElementById("view-count").textContent = (base + current).toLocaleString();
+      } catch (err) {
+        document.getElementById("view-count").textContent = "Error";
+        console.error(err);
+      }
+    }
+
+    const phrases = [
+      "#1337",
+      "0 TRACES",
+      "OVER 200 BREACHES",
+      "UNTOUCHED",
+      "FEAR THE TAG"
+    ];
+    let index = 0;
+    setInterval(() => {
+      document.getElementById('glitch').textContent = phrases[index % phrases.length];
+      index++;
+    }, 4000);
+
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width, height;
+    let snowflakes = [];
+    let mouseX = 0;
+    let mouseY = 0;
+    let centerX = window.innerWidth / 2;
+    let centerY = window.innerHeight / 2;
+
+    function initCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      centerX = width / 2;
+      centerY = height / 2;
+      canvas.width = width;
+      canvas.height = height;
+    }
+
+    function createSnowflakes() {
+      const count = 150;
+      snowflakes = [];
+      for (let i = 0; i < count; i++) {
+        snowflakes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 2 + 1,
+          speedY: Math.random() * 1 + 0.5,
+          speedX: (Math.random() * 0.5) - 0.25,
+          opacity: Math.random() * 0.5 + 0.5
+        });
+      }
+    }
+
+    function updateSnowflakes() {
+      const dirX = (mouseX - centerX) * 0.002;
+      const dirY = (mouseY - centerY) * 0.002;
+
+      for (let flake of snowflakes) {
+        flake.x += flake.speedX + dirX;
+        flake.y += flake.speedY + dirY;
+
+        if (flake.y > height) {
+          flake.y = -flake.radius;
+          flake.x = Math.random() * width;
+        }
+        if (flake.x > width) {
+          flake.x = 0;
+        } else if (flake.x < 0) {
+          flake.x = width;
+        }
+      }
+    }
+
+    function drawSnowflakes() {
+      ctx.clearRect(0, 0, width, height);
+      for (let flake of snowflakes) {
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    function loop() {
+      updateSnowflakes();
+      drawSnowflakes();
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('resize', () => {
+      initCanvas();
+      createSnowflakes();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    initCanvas();
+    createSnowflakes();
+    loop();
+
+    const playDuration = 12;
+    const pauseDuration = 1;
+    let isPausedForBreak = false;
+
+    audio.volume = 0.5;
+
+    function audioLoop() {
+      if (!isPausedForBreak) {
+        if (audio.currentTime >= playDuration) {
+          audio.pause();
+          isPausedForBreak = true;
+          setTimeout(() => {
+            audio.currentTime = 0;
+            isPausedForBreak = false;
+            audio.play();
+          }, pauseDuration * 1000);
+        }
+      }
+    }
+
+    audio.addEventListener('timeupdate', audioLoop);
+
+    document.body.addEventListener('click', () => {
+      intro.style.display = 'none';
+      content.style.display = 'flex';
+      document.body.style.cursor = 'default';
+      audio.currentTime = 0;
+      audio.play();
+      updateViewCount();
+    }, { once: true });
+
+    mournLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      const newWindow = window.open();
+      if (newWindow) {
+        newWindow.document.write(`
+          <html>
+          <head>
+            <title>Alex - dm rjkq for breach</title>
+            <style>
+              body {
+                margin: 0;
+                background: black;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+              }
+              img {
+                max-width: 100%;
+                max-height: 100%;
+              }
+            </style>
+          </head>
+          <body>
+            <img src="https://files.catbox.moe/bqr855.jpg" alt="Alex Image"/>
+          </body>
+          </html>
+        `);
+        newWindow.document.close();
+      } else {
+        alert('Popup blocked. Please allow popups for this site.');
+      }
+    });
+  </script>
+</body>
+</html>
